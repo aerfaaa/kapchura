@@ -870,23 +870,6 @@ struct CameraScreen: View {
         ("thermometer.medium", "White Balance"), ("square.grid.3x3", "Grid")
     ]
 
-    private func bottomCameraBar(landscape: Bool) -> some View {
-        HStack(spacing: 0) {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 9) {
-                    ForEach(featureItems, id: \.title) { item in featureIcon(item.symbol, label: item.title) }
-                }
-                .padding(.horizontal, 3)
-            }
-            .frame(maxWidth: .infinity)
-            recordButton.padding(.leading, landscape ? 18 : 12)
-        }
-        .padding(.horizontal, 11)
-        .padding(.vertical, 9)
-        .background(.black.opacity(0.72), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(.white.opacity(0.16), lineWidth: 0.8))
-    }
-
     private func featureIcon(_ symbol: String, label: String) -> some View {
         let selected = selectedFeature == label
         let active = label == "Grid" && gridEnabled
