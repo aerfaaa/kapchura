@@ -681,6 +681,7 @@ struct CameraScreen: View {
     @StateObject private var camera = CameraEngine()
     @State private var selectedFeature: String? = nil
     @State private var gridEnabled = false
+    @State private var showQuickSettings = false
 
     var body: some View {
         GeometryReader { geometry in
@@ -869,6 +870,18 @@ struct CameraScreen: View {
         ("camera.macro", "Lens"), ("sun.max", "Exposure"), ("viewfinder", "Focus"),
         ("thermometer.medium", "White Balance"), ("square.grid.3x3", "Grid")
     ]
+
+    private func featureIconStrip(landscape: Bool) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 9) {
+                ForEach(featureItems, id: \.title) { item in
+                    featureIcon(item.symbol, label: item.title)
+                }
+            }
+            .padding(.horizontal, 3)
+        }
+        .frame(maxWidth: landscape ? .infinity : nil)
+    }
 
     private func featureIcon(_ symbol: String, label: String) -> some View {
         let selected = selectedFeature == label
